@@ -28,26 +28,41 @@ function UserForm({ initialData, onSubmit }: Props) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 mb-6">
-      <input
-        type="text"
-        placeholder="Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        className="w-full border p-2 rounded"
-      />
+    <form onSubmit={handleSubmit} className="mb-8 space-y-4">
+      <div>
+        <label className="mb-1 block text-sm font-medium text-gray-700">
+          Name
+        </label>
+        <input
+          type="text"
+          placeholder="John Doe"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="w-full rounded-xl bg-gray-50 px-4 py-3 text-sm outline-none transition focus:bg-white focus:ring-2 focus:ring-gray-900"
+        />
+      </div>
 
-      <input
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        className="w-full border p-2 rounded"
-      />
+      <div>
+        <label className="mb-1 block text-sm font-medium text-gray-700">
+          Email
+        </label>
+        <input
+          type="email"
+          placeholder="john@example.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="w-full rounded-xl bg-gray-50 px-4 py-3 text-sm outline-none transition focus:bg-white focus:ring-2 focus:ring-gray-900"
+        />
+      </div>
 
-      <button type="submit" className="px-4 py-2 border rounded">
-        Submit
-      </button>
+      <div className="flex justify-end">
+        <button
+          type="submit"
+          className="rounded-xl bg-gray-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
+        >
+          Submit
+        </button>
+      </div>
     </form>
   );
 }
